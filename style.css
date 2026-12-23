@@ -1,0 +1,45 @@
+:root {
+  --bg: #eef2fb;
+  --ink: #141a33;
+  --board: #24356e;
+  --cell: #34488c;
+  --piece: #ffc247;
+  --size: clamp(48px, 15vw, 88px);
+  --gap: 8px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+h1 { margin: 0; font-size: 40px; }
+p { margin: 8px 0 24px; font-size: 18px; }
+#board {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  padding: 16px;
+  background: var(--board);
+  border-radius: 16px;
+}
+.cell {
+  width: var(--size);
+  height: var(--size);
+  background: var(--cell);
+  border-radius: 10px;
+}
+.goal { background: none; border: 3px dashed var(--piece); }
+#piece {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  padding: 8px;
+  fill: var(--piece);
+  transform: translateX(calc(var(--x, 0) * (var(--size) + var(--gap))));
+  transition: transform 0.35s ease-out;
+}

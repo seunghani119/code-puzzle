@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>코드 퍼즐</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>코드 퍼즐</h1>
+    <p>조각을 빈자리까지 옮겨 보세요.</p>
+    <div id="board">
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell"></div>
+      <div class="cell goal"></div>
+      <svg id="piece" viewBox="4 6 46 46" aria-label="퍼즐 조각">
+        <path d="M8 16h10a6 6 0 1 1 12 0h10v10a6 6 0 1 1 0 12v10H8z"/>
+      </svg>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
