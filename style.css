@@ -43,3 +43,30 @@ p { margin: 8px 0 24px; font-size: 18px; }
   transform: translateX(calc(var(--x, 0) * (var(--size) + var(--gap))));
   transition: transform 0.35s ease-out;
 }
+
+/* 스크롤 장면 */
+body { display: block; }
+p { margin-bottom: 64px; }
+#intro { height: 400vh; } /* 클수록 천천히 바뀜 */
+main {
+  position: sticky; /* 스크롤해도 화면에 고정 */
+  top: 0;
+  height: 100vh;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  perspective: 1000px; /* 원근감 */
+}
+#board {
+  transform-style: preserve-3d;
+  transform: scale(var(--zoom, 1)) rotateX(var(--rx, 0deg))
+             rotateY(var(--ry, 0deg)) rotateZ(var(--rz, 0deg));
+}
+#piece {
+  transform: translateX(calc(var(--x, 0) * (var(--size) + var(--gap)))) translateZ(30px);
+}
+/* 기기에서 '동작 줄이기'를 켠 사람에게는 정면만 보여줌 */
+@media (prefers-reduced-motion: reduce) {
+  #intro { height: 100vh; }
+  #piece { transition: none; }
+}
