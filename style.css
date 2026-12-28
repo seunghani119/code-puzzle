@@ -65,6 +65,26 @@ main {
 #piece {
   transform: translateX(calc(var(--x, 0) * (var(--size) + var(--gap)))) translateZ(30px);
 }
+/* 버튼과 안내 문구 */
+#controls { display: flex; gap: 12px; margin-top: 64px; }
+button {
+  padding: 14px 24px;
+  border: 2px solid var(--board);
+  border-radius: 10px;
+  background: none;
+  color: var(--board);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#forward { background: var(--board); color: white; }
+button:hover { border-color: var(--cell); }
+#forward:hover { background: var(--cell); }
+button:focus-visible { outline: 3px solid var(--piece); outline-offset: 3px; }
+button:disabled { opacity: 0.45; cursor: default; }
+#message { min-height: 27px; margin: 16px 0 0; font-weight: 700; }
+
 /* 기기에서 '동작 줄이기'를 켠 사람에게는 정면만 보여줌 */
 @media (prefers-reduced-motion: reduce) {
   #intro { height: 100vh; }

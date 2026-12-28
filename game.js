@@ -1,9 +1,31 @@
+const goal = 4;   // 도착해야 하는 칸 (0부터 세므로 다섯 번째)
 let position = 0; // 조각이 있는 칸
 
+const piece = document.getElementById("piece");
+const forwardButton = document.getElementById("forward");
+const resetButton = document.getElementById("reset");
+const message = document.getElementById("message");
+
+// 지금 position에 맞게 화면을 다시 그림
 function draw() {
-  document.getElementById("piece").style.setProperty("--x", position);
+  const arrived = position === goal;
+  piece.style.setProperty("--x", position);
+  forwardButton.disabled = arrived;
+  message.textContent = arrived ? "도착했어요! 조각이 빈자리에 맞았습니다." : "";
 }
 
+function forward() {
+  if (position < goal) position = position + 1;
+  draw();
+}
+
+function reset() {
+  position = 0;
+  draw();
+}
+
+forwardButton.addEventListener("click", forward);
+resetButton.addEventListener("click", reset);
 draw();
 
 // 장면마다 [위아래 기울기, 좌우 기울기, 회전, 크기]
